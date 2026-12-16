@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import InnerHero from '../components/InnerHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }];
+---
+<Base title="EverFlow Reviews: 5.0 from 73 Google Reviews | Langley" description="Read what Langley homeowners say about EverFlow Drainage and Plumbing. Rated 5.0 from 73 Google reviews for honest quotes, fast response and tidy work." schema={[breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1="EverFlow Drainage and Plumbing Reviews" display={`${b.rating.value.toFixed(1)} stars from <span class="pipe">${b.rating.count}</span> reviews.`} />
+  <section class="section bg-white">
+    <div class="container-x">
+      <div class="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
+        {b.reviews.map((r) => <ReviewCard author={r.author} text={r.text} clamp={false} />)}
+      </div>
+      <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <a href={b.googleMapsUrl} class="btn btn-outline" rel="noopener" target="_blank">Read all reviews on Google <Icon name="arrow" size={18} /></a>
+        <a href={b.googleMapsUrl} class="btn btn-outline" rel="noopener" target="_blank">Leave us a review</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand above="#ffffff" />
+</Base>

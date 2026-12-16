@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import b from '../../data/business.json';
+import { areaContent } from '../../data/areas';
+import InnerHero from '../../components/InnerHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbs } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service area', path: '/service-area' }];
+const strip = (h: string) => h.replace(/<[^>]+>/g, '');
+---
+<Base title="Service Area: Langley & the Fraser Valley | EverFlow" description="EverFlow serves Willoughby, Walnut Grove, Fort Langley, Murrayville, Brookswood, Aldergrove, Langley City, Cloverdale, South Surrey and Abbotsford. 24/7." schema={[breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1="Drainage & Plumbing Service Area" display={'Langley and the Fraser <span class="pipe">Valley</span>.'} photo="van-front-street" photoAlt="The EverFlow van parked on a residential street" chip="Based in Willoughby, Langley" />
+  <section class="section bg-white">
+    <div class="container-x grid gap-6 sm:grid-cols-2">
+      {b.areas.map((a) => (
+        <a href={`/service-area/${a.slug}`} class="card group flex items-start justify-between gap-4 p-6">
+          <div>
+            <h2 class="h3 flex items-center gap-2"><Icon name="pin" size={18} class="text-navy/60" />{a.name}</h2>
+            <p class="mt-2 text-[15px] text-muted">{strip(areaContent[a.slug].local[0]).split('. ')[0]}.</p>
+          </div>
+          <Icon name="arrow" size={20} class="mt-1 shrink-0 text-navy" />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="bg-light">
+    <div class="container-x py-16 md:py-24">
+      <div class="frame aspect-[16/9] md:aspect-[21/9]">
+        <iframe title="Map of EverFlow's service area around Langley, BC" src="https://maps.google.com/maps?q=Langley%2C%20BC&z=10&output=embed" class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <CtaBand above="#f3f5f9" />
+</Base>

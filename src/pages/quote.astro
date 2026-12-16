@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import InnerHero from '../components/InnerHero.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free estimate', path: '/quote' }];
+---
+<Base title="Free Drainage & Plumbing Estimate in Langley, BC" description="Get a free estimate from EverFlow Drainage and Plumbing in Langley, BC. Answer two quick questions and we'll call or text you back. Or call 24/7." schema={[breadcrumbs(crumbs)]} leadSource="quote-page">
+  <InnerHero crumbs={crumbs} h1="Free Estimate: Drainage and Plumbing in Langley" display={'Two questions. Then we <span class="pipe">call</span>.'} intro="Tell us what's going on and how soon you need us. It takes about 30 seconds." />
+  <section class="section bg-white">
+    <div class="container-x max-w-[760px]">
+      <h2 class="h2">About this estimate</h2>
+      <div class="mt-6 space-y-5 text-[17px] leading-relaxed text-ink/85">
+        <p>Estimates from EverFlow Drainage and Plumbing are free. After you send the form, Cheya or one of the crew will call or text to ask a few questions. If it's something simple, we may be able to help you fix it over the phone.</p>
+        <p>For bigger jobs like perimeter drains, sewer lines and water lines, we usually look at the problem first, often with a camera, and then give you a clear price. The price we quote is the price you pay.</p>
+        <p>We serve Langley, Willoughby, Walnut Grove, Fort Langley, Murrayville, Brookswood, Aldergrove, Langley City, Cloverdale, South Surrey and Abbotsford. If water is coming in right now, don't wait for the form. Call <a href={`tel:${b.phoneE164}`} class="font-semibold text-navy underline">{b.phone}</a>, any time.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  window.addEventListener('load', () => setTimeout(() => document.querySelector<HTMLButtonElement>('[data-quiz]')?.click(), 600));
+</script>

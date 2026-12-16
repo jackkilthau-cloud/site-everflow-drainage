@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import b from '../../data/business.json';
+import { areaContent } from '../../data/areas';
+import InnerHero from '../../components/InnerHero.astro';
+import Icon from '../../components/Icon.astro';
+import Valve from '../../components/Valve.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { faqPage, breadcrumbs, bizId } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return b.areas.map((a) => ({ params: { slug: a.slug } }));
+}
+const { slug } = Astro.params;
+const a = b.areas.find((x) => x.slug === slug)!;
+const c = areaContent[slug!];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service area', path: '/service-area' }, { name: a.name, path: `/service-area/${slug}` }];
+const faqs = [...c.faqs, ...b.faqs.filter((f) => ['pricing', 'service'].includes(f.category)).slice(0, 2)];
+const svc = (s: string) => b.services.find((x) => x.slug === s)!;
+const nearby = c.nearby.map((n) => b.areas.find((x) => x.slug === n)!);
+const reviews = b.reviews.slice((a.name.length % 6), (a.name.length % 6) + 3);
+const heroPhoto = ['van-be-rain-ready', 'van-front-street', 'van-jetter-driveway'][b.areas.indexOf(a) % 3];
+const areaLd = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `Drainage and plumbing in ${a.name}, BC`, serviceType: 'Drainage and plumbing',
+  provider: { '@id': bizId }, areaServed: { '@type': 'City', name: a.name, containedInPlace: { '@type': 'AdministrativeArea', name: 'British Columbia' } },
+};
+const title = `Drainage & Plumbing in ${a.name}, BC | EverFlow`;
+---
+<Base title={title.length <= 60 ? title : `Drainage & Plumbing in ${a.name}, BC`} description={c.meta} schema={[areaLd, faqPage(faqs), breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1={`Drainage & Plumbing in ${a.name}, BC`} display={c.display} photo={heroPhoto} photoAlt={`The EverFlow van, serving ${a.name}`} chip={`Serving ${a.name}`} />
+
+  <section class="section bg-white">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">Local know-how</p>
+        <h2 class="h2 mt-4">Proud to serve {a.name}</h2>
+        {c.local.map((p) => <p class="mt-6 text-[17px] leading-relaxed text-ink/85">{p}</p>)}
+      </div>
+      <div class="card p-7 md:p-8">
+        <p class="h3">What we see most in {a.name}</p>
+        <ul class="mt-6 space-y-5">
+          {c.problems.map((p) => (
+            <li>
+              <a href={`/services/${p.service}`} class="group flex items-start gap-3">
+                <Valve class="mt-1 shrink-0 text-navy" size={22} />
+                <span><span class="block font-semibold text-navy group-hover:underline">{svc(p.service).nav}</span><span class="text-[15px] text-muted">{p.text}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x">
+      <p class="eyebrow">Services in {a.name}</p>
+      <h2 class="h2 mt-4">Everything we do in {a.name}</h2>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {b.services.map((s) => (
+          <li><a href={`/services/${s.slug}`} class="card flex h-full items-center justify-between gap-3 px-5 py-4 font-semibold text-navy hover:bg-rain">{s.nav}<Icon name="arrow" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow">Where we work</p>
+        <h2 class="h2 mt-4">Across {a.name}</h2>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {c.neighbourhoods.map((n) => <li class="rounded-full bg-rain px-4 py-2 text-[15px] font-medium text-navy">{n}</li>)}
+        </ul>
+        <p class="mt-8 text-[17px] text-ink/85">Open 24 hours, 7 days a week. Free estimates, and the price we quote is the price you pay.</p>
+      </div>
+      <div class="frame aspect-[4/3]">
+        <iframe title={`Map of ${a.name}, BC`} src={`https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&z=12&output=embed`} class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div><p class="eyebrow">Google reviews</p><h2 class="h2 mt-4">Why neighbours call us</h2></div>
+        <a href="/reviews" class="font-semibold text-navy underline underline-offset-4">All reviews</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {reviews.map((r) => <ReviewCard author={r.author} text={r.text} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-x"><Faq items={faqs} eyebrow={`${a.name} FAQ`} title={`Questions from ${a.name}`} /></div>
+  </section>
+
+  <section class="bg-light py-14 md:py-20">
+    <div class="container-x text-center">
+      <p class="eyebrow both">Nearby</p>
+      <ul class="mt-6 flex flex-wrap justify-center gap-3">
+        {nearby.map((n) => <li><a href={`/service-area/${n.slug}`} class="btn btn-outline btn-sm">{n.name}</a></li>)}
+        <li><a href="/service-area" class="btn btn-outline btn-sm">All areas</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand above="#f3f5f9" />
+</Base>

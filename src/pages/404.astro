@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found | EverFlow Drainage and Plumbing" description="That page has drained away. Find EverFlow's drainage, sewer and plumbing services in Langley, BC, see our reviews, or call (604) 418-8382 any time.">
+  <section class="bg-light">
+    <div class="container-x py-20 text-center md:py-32">
+      <p class="eyebrow both">404</p>
+      <h1 class="h-display mx-auto mt-5">This page went down the <span class="pipe">drain</span>.</h1>
+      <div class="mx-auto mt-10 flex max-w-[640px] flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-outline btn-sm">Home</a>
+        <a href="/services" class="btn btn-outline btn-sm">Services</a>
+        <a href="/services/perimeter-drains" class="btn btn-outline btn-sm">Perimeter drains</a>
+        <a href="/services/sewer-line-repair" class="btn btn-outline btn-sm">Sewer lines</a>
+        <a href="/contact" class="btn btn-outline btn-sm">Contact</a>
+      </div>
+      <a href={`tel:${b.phoneE164}`} class="btn btn-primary mt-8"><Icon name="phone" size={18} /> {b.phone}</a>
+    </div>
+  </section>
+</Base>

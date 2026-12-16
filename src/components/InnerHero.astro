@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import b from '../data/business.json';
+import Icon from './Icon.astro';
+import RatingChip from './RatingChip.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { ph } from '../lib/photos';
+interface Props { crumbs: { name: string; path: string }[]; h1: string; display: string; intro?: string; photo?: string; photoAlt?: string; chip?: string; quiz?: string }
+const { crumbs, h1, display, intro, photo, photoAlt = '', chip, quiz = '' } = Astro.props;
+---
+<section class="bg-light">
+  <div class={`container-x grid items-center gap-10 pt-8 pb-14 md:pt-10 lg:gap-16 lg:pb-20 ${photo ? 'lg:grid-cols-[1.1fr_1fr]' : ''}`}>
+    <div>
+      <Breadcrumbs items={crumbs} />
+      <h1 class="eyebrow mt-8">{h1}</h1>
+      <p class="h-display mt-5 !text-[clamp(2.5rem,1.8rem+2.8vw,4rem)]" set:html={display} />
+      {intro && <p class="lede mt-6">{intro}</p>}
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <button type="button" data-quiz={quiz} class="btn btn-primary">Get a Free Estimate <Icon name="arrow" size={18} /></button>
+        <a href={`tel:${b.phoneE164}`} class="btn btn-outline"><Icon name="phone" size={18} /> Call {b.phone}</a>
+      </div>
+      <div class="mt-7"><RatingChip /></div>
+    </div>
+    {photo && (
+      <div class="frame aspect-[4/3]">
+        <Image src={ph(photo)} alt={photoAlt} widths={[640, 960, 1280]} sizes="(min-width:1024px) 540px, 100vw" loading="eager" fetchpriority="high" />
+        {chip && <span class="frame-chip">{chip}</span>}
+      </div>
+    )}
+  </div>
+</section>

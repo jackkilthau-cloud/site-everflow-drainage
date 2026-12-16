@@ -1,0 +1,17 @@
+---
+import Legal from '../components/Legal.astro';
+import b from '../data/business.json';
+---
+<Legal title="Terms of Service | EverFlow Drainage and Plumbing" description="Terms for using the EverFlow Drainage and Plumbing website and requesting estimates, including text message consent, estimates and limits of liability." h1="Terms of Service" path="/terms-of-service">
+  <p>By using this website you agree to these terms. If you do not agree, please don't use the site.</p>
+  <h2>Estimates and quotes</h2>
+  <p>Information on this website is general. An estimate or quote is confirmed only once we have assessed the job, and it applies to the work described in it.</p>
+  <h2>Text messages</h2>
+  <p>If you check the consent box on one of our forms, you agree that {b.name} may call or text you about your request. Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</p>
+  <h2>Website content</h2>
+  <p>The content, photos and design of this site belong to {b.name}. Reviews shown are from Google and belong to their authors.</p>
+  <h2>Limits</h2>
+  <p>We work to keep this website accurate, but it is provided as is. We are not liable for losses from using it, to the extent the law allows. These terms are governed by the laws of British Columbia.</p>
+  <h2>Contact</h2>
+  <p>Questions? Call <a href={`tel:${b.phoneE164}`}>{b.phone}</a>.</p>
+</Legal>

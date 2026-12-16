@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import { serviceContent } from '../data/services';
+import InnerHero from '../components/InnerHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqPage, breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }];
+const groups = [
+  { title: 'Pricing and service', items: b.faqs.filter((f) => ['pricing', 'service', 'team', 'areas'].includes(f.category)) },
+  { title: 'Drains and basements', items: [...b.faqs.filter((f) => f.category === 'services'), ...serviceContent['perimeter-drains'].faqs.slice(1), serviceContent['sump-pumps-flooded-basements'].faqs[0]] },
+  { title: 'Sewer and water lines', items: [...serviceContent['sewer-line-repair'].faqs, serviceContent['water-line-replacement'].faqs[0]] },
+];
+const all = groups.flatMap((g) => g.items);
+---
+<Base title="Drainage & Plumbing FAQ | EverFlow, Langley BC" description="Straight answers on estimates, 24/7 service, perimeter drains, sewer backups, sump pumps and water lines from EverFlow Drainage and Plumbing in Langley, BC." schema={[faqPage(all), breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1="Drainage and Plumbing FAQ" display={'Straight <span class="pipe">answers</span>.'} />
+  {groups.map((g, i) => (
+    <section class={`section ${i % 2 ? 'bg-light' : 'bg-white'}`}>
+      <div class="container-x"><Faq items={g.items} eyebrow="FAQ" title={g.title} /></div>
+    </section>
+  ))}
+  <CtaBand above="#ffffff" />
+</Base>

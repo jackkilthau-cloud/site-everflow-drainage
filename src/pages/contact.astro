@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import InnerHero from '../components/InnerHero.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
+---
+<Base title="Contact EverFlow Drainage and Plumbing | Langley, BC" description="Call EverFlow at (604) 418-8382, 24 hours a day, or send a message. 19673 71a Ave, Langley, BC. Free estimates for drainage, sewer and plumbing work." schema={[breadcrumbs(crumbs)]} leadSource="contact">
+  <InnerHero crumbs={crumbs} h1="Contact EverFlow Drainage and Plumbing" display={'Call any time. We <span class="pipe">answer</span>.'} />
+  <section class="section bg-white">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div class="space-y-8">
+        <div>
+          <p class="eyebrow">Phone, 24/7</p>
+          <a href={`tel:${b.phoneE164}`} class="mt-3 inline-flex items-center gap-3 font-display text-4xl font-bold text-navy"><Icon name="phone" size={28} /> {b.phone}</a>
+        </div>
+        <div>
+          <p class="eyebrow">Address</p>
+          <address class="mt-3 not-italic text-[17px] leading-relaxed">{b.name}<br />{b.address.street}<br />{b.address.city}, {b.address.region} {b.address.postal}</address>
+          <a href={b.googleMapsUrl} target="_blank" rel="noopener" class="mt-3 inline-block font-semibold text-navy underline underline-offset-4">Open in Google Maps</a>
+        </div>
+        <div>
+          <p class="eyebrow">Hours</p>
+          <p class="mt-3 text-[17px]">{b.hoursText}</p>
+        </div>
+        <div class="frame aspect-[4/3]">
+          <iframe title="Map of EverFlow Drainage and Plumbing" src="https://maps.google.com/maps?q=EverFlow%20Drainage%20and%20Plumbing%2C%2019673%2071a%20Ave%2C%20Langley%2C%20BC&z=13&output=embed" class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="card p-6 md:p-10">
+        <h2 class="h2 !text-[32px]">Send us a message</h2>
+        <form class="mt-6 grid gap-4" data-contact novalidate>
+          <input type="text" name="company" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-1.5 text-[14px] font-semibold text-navy">First name<input name="firstName" autocomplete="given-name" required class="cfield" /></label>
+            <label class="grid gap-1.5 text-[14px] font-semibold text-navy">Phone<input name="phone" type="tel" autocomplete="tel" required class="cfield" /></label>
+          </div>
+          <label class="grid gap-1.5 text-[14px] font-semibold text-navy">Email (optional)<input name="email" type="email" autocomplete="email" class="cfield" /></label>
+          <label class="grid gap-1.5 text-[14px] font-semibold text-navy">Postal code<input name="postal" autocomplete="postal-code" maxlength="7" class="cfield uppercase" /></label>
+          <label class="grid gap-1.5 text-[14px] font-semibold text-navy">What's going on?<textarea name="note" rows="4" class="cfield"></textarea></label>
+          <label class="flex items-start gap-3 text-[13px] leading-snug text-muted">
+            <input type="checkbox" name="smsConsent" class="mt-0.5 h-5 w-5 shrink-0 accent-[#26337a]" />
+            <span>It's OK to call or text me about my request. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy" class="underline">privacy policy</a> and <a href="/terms-of-service" class="underline">terms</a>.</span>
+          </label>
+          <p class="hidden text-[14px] font-medium text-accent-700" role="alert" data-cerror></p>
+          <button type="submit" class="btn btn-primary w-full sm:w-auto sm:justify-self-start">Send message <Icon name="arrow" size={18} /></button>
+          <p class="hidden rounded-xl bg-rain p-4 font-medium text-navy" role="status" data-cdone>Thanks, we've got it. We'll be in touch shortly. If it's urgent, call {b.phone}.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cfield { width: 100%; min-height: 50px; border-radius: 12px; border: 2px solid #dce4f3; padding: .7rem 1rem; font-size: 16px; font-weight: 400; color: #141b3d; background: #fff; }
+  .cfield:focus { outline: none; border-color: #26337a; }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = f.querySelector<HTMLElement>('[data-cerror]')!;
+    const fd = new FormData(f);
+    const firstName = String(fd.get('firstName') || '').trim();
+    const phone = String(fd.get('phone') || '').replace(/[^\d+]/g, '');
+    if (!firstName || phone.replace(/\D/g, '').length < 10) { err.textContent = 'Please add your first name and a 10-digit phone number.'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    const consent = fd.get('smsConsent') === 'on';
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ firstName, phone, email: fd.get('email'), postal: fd.get('postal'), note: fd.get('note'), smsConsent: consent, consentAt: consent ? new Date().toISOString() : null, page: location.href, source: 'contact', company: fd.get('company') }) });
+      if (!r.ok) throw 0;
+      f.querySelectorAll('label, button').forEach((el) => el.classList.add('hidden'));
+      f.querySelector('[data-cdone]')!.classList.remove('hidden');
+    } catch { err.textContent = "That didn't go through. Please call us instead, we're answering 24/7."; err.classList.remove('hidden'); }
+  });
+</script>

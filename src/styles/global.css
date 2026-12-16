@@ -26,7 +26,7 @@
     font-size: 16px;
     line-height: 1.65;
   }
-  h1, h2, h3, h4, .display { text-wrap: balance; }
+  h1, h2, h3, h4, .display, .h-display, .h2, .h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
   img { max-width: 100%; height: auto; }

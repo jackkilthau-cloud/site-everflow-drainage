@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import b from '../../data/business.json';
+import { serviceContent } from '../../data/services';
+import InnerHero from '../../components/InnerHero.astro';
+import Icon from '../../components/Icon.astro';
+import Valve from '../../components/Valve.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ph } from '../../lib/photos';
+import { faqPage, breadcrumbs, bizId } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return b.services.map((s) => ({ params: { slug: s.slug } }));
+}
+const { slug } = Astro.params;
+const s = b.services.find((x) => x.slug === slug)!;
+const c = serviceContent[slug!];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.nav, path: `/services/${slug}` }];
+let reviews = b.reviews.filter((r) => r.service.includes(slug!));
+if (reviews.length < 3) reviews = [...reviews, ...b.reviews.filter((r) => !reviews.includes(r))].slice(0, 3);
+reviews = reviews.slice(0, 3);
+const others = b.services.filter((x) => x.slug !== slug);
+const serviceLd = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: c.intro,
+  provider: { '@id': bizId }, areaServed: b.areas.map((a) => ({ '@type': 'City', name: a.name })), url: `${b.domain}/services/${slug}`,
+};
+const steps = [
+  { t: 'Call or send the form', d: 'Tell us what you are seeing. If it is a quick fix, we will talk you through it.' },
+  { t: 'We find the real cause', d: 'Camera and locating where it helps, so nothing gets dug up on a guess.' },
+  { t: 'Fixed at the quoted price', d: 'We do the work, clean up, and the bill matches the quote.' },
+];
+---
+<Base title={c.title} description={c.meta} schema={[serviceLd, faqPage(c.faqs), breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1={c.h1} display={c.display} intro={c.intro} photo={s.photo} photoAlt={`${s.name} by EverFlow`} chip={s.nav} quiz={c.quiz} />
+
+  <section class="section bg-white">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">What's included</p>
+        <h2 class="h2 mt-4">{s.nav}, start to finish</h2>
+        <ul class="mt-8 space-y-4">
+          {s.includes.map((i) => <li class="flex items-start gap-3 text-[17px]"><Valve class="mt-1 shrink-0 text-navy" size={22} />{i}</li>)}
+        </ul>
+      </div>
+      <div class="frame aspect-[4/3]">
+        <Image src={ph(c.photos[0])} alt={c.chips[0]} widths={[480, 720, 960]} sizes="(min-width:1024px) 540px, 100vw" />
+        <span class="frame-chip">{c.chips[0]}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">When to call</p>
+        <h2 class="h2 mt-4">{c.signsTitle}</h2>
+        <ul class="mt-8 grid gap-3">
+          {c.signs.map((x) => <li class="card flex items-center gap-3 px-5 py-4 font-medium text-ink"><Icon name="drop" size={18} class="shrink-0 text-navy" />{x}</li>)}
+        </ul>
+      </div>
+      <div class="space-y-10">
+        {c.body.map((x) => (
+          <div>
+            <h3 class="h3">{x.h}</h3>
+            <p class="mt-3 text-[17px] leading-relaxed text-ink/85">{x.p}</p>
+          </div>
+        ))}
+        <div class="frame aspect-[16/10]">
+          <Image src={ph(c.photos[1])} alt={c.chips[1]} widths={[480, 720, 960]} sizes="(min-width:1024px) 620px, 100vw" />
+          <span class="frame-chip">{c.chips[1]}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-x">
+      <div class="text-center"><p class="eyebrow both">How it works</p><h2 class="h2 mx-auto mt-4">Three steps, no surprises</h2></div>
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {steps.map((st, i) => (
+          <li class="card p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-display text-xl font-bold text-white">{i + 1}</span>
+            <h3 class="h3 mt-5 !text-[22px]">{st.t}</h3>
+            <p class="mt-2 text-muted">{st.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div><p class="eyebrow">Google reviews</p><h2 class="h2 mt-4">What customers say</h2></div>
+        <a href="/reviews" class="font-semibold text-navy underline underline-offset-4">All reviews</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {reviews.map((r) => <ReviewCard author={r.author} text={r.text} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-x"><Faq items={c.faqs} eyebrow={`${s.nav} FAQ`} title="Common questions" /></div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x">
+      <p class="eyebrow">More services</p>
+      <h2 class="h2 mt-4">Other ways we help</h2>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {others.slice(0, 4).map((o) => (
+          <li><a href={`/services/${o.slug}`} class="card flex h-full items-center justify-between gap-3 px-5 py-4 font-semibold text-navy hover:bg-rain">{o.nav}<Icon name="arrow" size={18} /></a></li>
+        ))}
+      </ul>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-3">
+        {others.slice(4).map((o) => (
+          <li><a href={`/services/${o.slug}`} class="card flex h-full items-center justify-between gap-3 px-5 py-4 font-semibold text-navy hover:bg-rain">{o.nav}<Icon name="arrow" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand above="#f3f5f9" />
+</Base>

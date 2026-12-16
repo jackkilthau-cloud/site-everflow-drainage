@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import InnerHero from '../components/InnerHero.astro';
+import Valve from '../components/Valve.astro';
+import Stamp from '../components/Stamp.astro';
+import Divider from '../components/Divider.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ph } from '../lib/photos';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+---
+<Base title="About EverFlow Drainage and Plumbing | Langley, BC" description="EverFlow is a Langley drainage and plumbing company run by Cheya Soltanian. Honest quotes, 24/7 service, licensed and insured. 5.0 from 73 Google reviews." schema={[breadcrumbs(crumbs)]}>
+  <InnerHero crumbs={crumbs} h1="About EverFlow Drainage and Plumbing" display={'Honest work, <span class="pipe">rain</span> or shine.'} photo="technician-with-van" photoAlt="EverFlow technician beside the EverFlow van" chip="The EverFlow crew" />
+
+  <section class="section bg-white">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2 class="h2 mt-4">Why Cheya started EverFlow</h2>
+      </div>
+      <div class="space-y-6 text-[17px] leading-relaxed text-ink/85">
+        <p>Most people buying a home look at the kitchen, the location and the roof. Almost nobody looks at the drainage, until water shows up on the basement floor. Cheya Soltanian started EverFlow Drainage because he knows how important your home is to you, and he treats every property like his own.</p>
+        <p>EverFlow is a Langley company, based in Willoughby. Cheya still answers the phone himself, gives you a straight answer on what is wrong, and quotes a price he sticks to. Arsh, our technician, is the name you will see in a lot of our recent reviews.</p>
+        <p>We do drainage, sewer and plumbing work for homes and businesses across Langley and the Fraser Valley, and we are licensed and insured. We speak English, Farsi and Kurdish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container-x">
+      <p class="eyebrow">How we work</p>
+      <h2 class="h2 mt-4">What you can count on</h2>
+      <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {b.differentiators.map((d) => (
+          <li><Valve class="text-navy" size={28} /><h3 class="h3 mt-3 !text-[22px]">{d.title}</h3><p class="mt-2 text-muted">{d.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Divider from="#f3f5f9" to="#26337a" />
+  <section class="on-dark bg-navy">
+    <div class="container-x flex flex-col items-center gap-8 py-14 text-center md:flex-row md:justify-center md:gap-12 md:py-16 md:text-left">
+      <Stamp class="shrink-0 text-rain" size={120} />
+      <div><p class="eyebrow">Our word</p><p class="h2 mt-3">The price we quote is the price you pay.</p></div>
+    </div>
+  </section>
+  <Divider from="#26337a" to="#ffffff" flip />
+
+  <section class="bg-white pb-16 pt-8 md:pb-28 md:pt-12">
+    <div class="container-x">
+      <p class="eyebrow">On the job</p>
+      <h2 class="h2 mt-4">Real work, real photos</h2>
+      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {[['sewer-root-dig', 'Digging out a root-damaged line'], ['perimeter-drain-sideyard', 'Perimeter drain along a side yard'], ['cleanout-drain-rock', 'New cleanout in drain rock'], ['van-be-rain-ready', 'The EverFlow van']].map(([p, alt]) => (
+          <div class="frame aspect-[3/4]"><Image src={ph(p)} alt={alt} widths={[320, 480]} sizes="(min-width:768px) 280px, 50vw" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand above="#ffffff" />
+</Base>
