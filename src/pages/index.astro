@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import b from '../data/business.json';
+import Icon from '../components/Icon.astro';
+import Valve from '../components/Valve.astro';
+import Divider from '../components/Divider.astro';
+import RatingChip from '../components/RatingChip.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Stamp from '../components/Stamp.astro';
+import Cutaway from '../components/Cutaway.astro';
+import { faqPage } from '../lib/schema';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const ph = (name: string) => photos[`../assets/photos/${name}.jpg`].default;
+
+const LIGHT = '#f3f5f9', WHITE = '#ffffff', NAVY = '#26337a';
+const faqs = b.faqs.slice(0, 7);
+const steps = [
+  { t: 'Call or send the form', d: 'Tell us what you are seeing. Simple fix? We will talk you through it.' },
+  { t: 'We find the real cause', d: 'Camera inspection and locating, so nothing gets dug up on a guess.' },
+  { t: 'Fixed at the quoted price', d: 'We do the work, clean up, and the bill matches the quote.' },
+];
+const compare = [
+  { t: 'Camera first, dig second', d: 'We look inside the line before we quote. You see what we see.', img: 'camera-inspection-pit', alt: 'Camera reel set up beside an excavated drain access pit' },
+  { t: 'Repair before replace', d: 'If your sump, tile or line can be saved, we save it. Reviewers say it saved them thousands.', img: 'new-drain-pipe', alt: 'Section of new drain pipe laid in clean drain rock' },
+  { t: 'Yards left tidy', d: 'Trenches are backfilled and cleaned so it looks like we were never there.', img: 'new-pvc-drain', alt: 'New white PVC drain pipe laid along a side yard' },
+];
+---
+<Base
+  title="Drainage & Plumbing in Langley, BC | EverFlow"
+  description="Perimeter drains, sewer lines, drain cleaning and 24/7 flooded basement help in Langley, BC. Rated 5.0 from 73 Google reviews. Free estimates."
+  schema={[faqPage(faqs)]}
+>
+  <!-- Hero -->
+  <section class="bg-light">
+    <div class="container-x grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24">
+      <div>
+        <h1 class="eyebrow">Drainage &amp; Plumbing in Langley, BC</h1>
+        <p class="h-display mt-5">Be rain <span class="pipe">ready</span>.</p>
+        <p class="lede mt-6">Perimeter drains, sewer lines and 24/7 emergencies. Honest quotes from a local crew.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <button type="button" data-quiz class="btn btn-primary">Get a Free Estimate <Icon name="arrow" size={18} /></button>
+          <a href={`tel:${b.phoneE164}`} class="btn btn-outline"><Icon name="phone" size={18} /> Call {b.phone}</a>
+        </div>
+        <div class="mt-7"><RatingChip /></div>
+      </div>
+      <div class="relative pb-10 sm:pb-14 lg:pr-6">
+        <div class="frame aspect-[4/3]">
+          <Image src={ph('van-jetter-driveway')} alt="EverFlow van with its doors open and a pressure jetter set up on a residential driveway" widths={[640, 960, 1280]} sizes="(min-width:1024px) 560px, 100vw" loading="eager" fetchpriority="high" />
+          <span class="frame-chip">The EverFlow van, on the job</span>
+        </div>
+        <div class="frame absolute -bottom-2 right-0 hidden aspect-square w-[34%] sm:block">
+          <Image src={ph('root-clogged-pipe')} alt="Cut section of drain pipe packed with roots and debris" widths={[320, 480]} sizes="220px" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <Divider from={LIGHT} to={NAVY} />
+  <section class="on-dark bg-navy">
+    <div class="container-x grid grid-cols-2 gap-y-10 py-12 md:grid-cols-4 md:py-14">
+      {b.stats.map((s) => (
+        <div class="text-center">
+          <p class="font-display text-[44px] font-bold leading-none text-white md:text-[52px]">{s.value}</p>
+          <p class="mt-2 text-[14px] font-medium uppercase tracking-[0.12em] text-rain">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <Divider from={NAVY} to={WHITE} flip />
+
+  <!-- Reviews -->
+  <section class="bg-white pb-16 pt-10 md:pb-28 md:pt-16" aria-labelledby="reviews-h">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow">Google reviews</p>
+          <h2 id="reviews-h" class="h2 mt-4">What your neighbours are saying</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/reviews" class="font-semibold text-navy underline underline-offset-4">All reviews</a>
+          <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-navy text-navy" data-rev="-1" aria-label="Previous reviews"><Icon name="back" size={18} /></button>
+          <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-navy text-navy" data-rev="1" aria-label="Next reviews"><Icon name="arrow" size={18} /></button>
+        </div>
+      </div>
+    </div>
+    <div class="container-x mt-10">
+      <div class="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-3 [scrollbar-width:none] md:mx-0 md:scroll-px-0 md:px-0" data-rev-track tabindex="0" aria-label="Review cards, scroll sideways">
+        {b.reviews.slice(0, 9).map((r) => (
+          <div class="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((100%-40px)/3)]"><ReviewCard author={r.author} text={r.text} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="section bg-light">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="relative order-2 lg:order-1">
+        <div class="frame aspect-[5/4]">
+          <Image src={ph('technician-with-van')} alt="EverFlow technician standing beside the wrapped EverFlow van" widths={[640, 960]} sizes="(min-width:1024px) 540px, 100vw" class="object-[75%_center]" />
+          <span class="frame-chip">Answered by the people who do the work</span>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="h2 mt-4">A Langley crew that tells you <span class="pipe">straight</span></h2>
+        <p class="mt-6 text-[17px] leading-relaxed text-ink/85">{b.story}</p>
+        <a href="/about" class="btn btn-outline mt-8">Meet Cheya and the crew <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div><p class="eyebrow">What we do</p><h2 class="h2 mt-4">Drainage, sewer and plumbing</h2></div>
+        <a href="/services" class="font-semibold text-navy underline underline-offset-4">View all services</a>
+      </div>
+      <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        {b.services.map((s) => (
+          <a href={`/services/${s.slug}`} class="group card flex overflow-hidden sm:flex-col">
+            <div class="w-28 shrink-0 overflow-hidden bg-rain sm:aspect-[4/3] sm:w-auto">
+              <Image src={ph(s.photo)} alt="" widths={[400, 600]} sizes="(min-width:1024px) 280px, (min-width:640px) 50vw, 100vw" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+            </div>
+            <div class="flex flex-1 flex-col p-4 sm:p-5">
+              <h3 class="h3 !text-[20px] sm:!text-[22px]">{s.nav}</h3>
+              <p class="mt-2 flex-1 text-[15px] text-muted">{s.short}</p>
+              <span class="mt-4 hidden items-center gap-1.5 text-[14px] font-semibold text-navy sm:inline-flex">Learn more <Icon name="arrow" size={16} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section bg-light">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow">Why EverFlow</p>
+        <h2 class="h2 mt-4">Why Langley calls us back</h2>
+        <div class="frame mt-10 aspect-[4/5] max-w-[440px]">
+          <Image src={ph('perimeter-drain-trench')} alt="Shored trench along a house foundation during a perimeter drain replacement" widths={[480, 720]} sizes="440px" />
+          <span class="frame-chip">Perimeter drain replacement</span>
+        </div>
+      </div>
+      <ul class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        {b.differentiators.map((d) => (
+          <li>
+            <Valve class="text-navy" size={28} />
+            <h3 class="h3 mt-3 !text-[22px]">{d.title}</h3>
+            <p class="mt-2 text-muted">{d.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <div class="text-center"><p class="eyebrow both">The difference</p><h2 class="h2 mx-auto mt-4">Not every drain company works this way</h2></div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {compare.map((c) => (
+          <figure class="group relative aspect-[4/5] overflow-hidden rounded-[16px] bg-ink md:aspect-[3/4]">
+            <Image src={ph(c.img)} alt={c.alt} widths={[400, 640]} sizes="(min-width:768px) 380px, 100vw" class="h-full w-full object-cover" />
+            <figcaption class="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5">
+              <p class="h3 !text-[22px]">{c.t}</p>
+              <p class="mt-2 text-[15px] text-muted">{c.d}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guarantee -->
+  <Divider from={WHITE} to={NAVY} />
+  <section class="on-dark bg-navy">
+    <div class="container-x flex flex-col items-center gap-8 py-14 text-center md:flex-row md:justify-center md:gap-12 md:py-16 md:text-left">
+      <Stamp class="shrink-0 text-rain" size={120} />
+      <div>
+        <p class="eyebrow">Our word</p>
+        <p class="h2 mt-3">The price we quote is the price you pay.</p>
+      </div>
+    </div>
+  </section>
+  <Divider from={NAVY} to={LIGHT} flip />
+
+  <!-- Process -->
+  <section class="bg-light pb-16 pt-10 md:pb-28 md:pt-16">
+    <div class="container-x">
+      <div class="text-center"><p class="eyebrow both">How it works</p><h2 class="h2 mx-auto mt-4">Three steps to dry</h2></div>
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class="card p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-display text-xl font-bold text-white">{i + 1}</span>
+            <h3 class="h3 mt-5 !text-[22px]">{s.t}</h3>
+            <p class="mt-2 text-muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 text-center"><button type="button" data-quiz class="btn btn-primary">Start with a free estimate <Icon name="arrow" size={18} /></button></div>
+    </div>
+  </section>
+
+  <!-- Cutaway -->
+  <section class="section bg-white" id="water">
+    <div class="container-x">
+      <p class="eyebrow">Find the problem</p>
+      <h2 class="h2 mt-4">Where's the water coming <span class="pipe">from</span>?</h2>
+      <div class="mt-12"><Cutaway /></div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="section bg-light">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow">Service area</p>
+        <h2 class="h2 mt-4">Langley and the Fraser Valley</h2>
+        <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-1">
+          {b.areas.map((a) => (
+            <li><a href={`/service-area/${a.slug}`} class="flex items-center gap-2 py-2 font-medium text-navy hover:underline"><Icon name="pin" size={16} class="text-navy/60" />{a.name}</a></li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <button type="button" data-quiz class="btn btn-primary">Check my area <Icon name="arrow" size={18} /></button>
+          <a href="/service-area" class="btn btn-outline">All areas</a>
+        </div>
+      </div>
+      <div class="frame aspect-[4/3]">
+        <iframe title="Map of EverFlow Drainage and Plumbing in Langley, BC" src="https://maps.google.com/maps?q=EverFlow%20Drainage%20and%20Plumbing%2C%2019673%2071a%20Ave%2C%20Langley%2C%20BC&z=10&output=embed" class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-white">
+    <div class="container-x"><Faq items={faqs} title="Straight answers" /></div>
+  </section>
+
+  <CtaBand above={WHITE} />
+</Base>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-rev-track]');
+  document.querySelectorAll<HTMLButtonElement>('[data-rev]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const card = track!.firstElementChild as HTMLElement;
+      track!.scrollBy({ left: Number(b.dataset.rev) * (card.offsetWidth + 20), behavior: 'smooth' });
+    })
+  );
+</script>

@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { class?: string; size?: number }
+const { class: cls = 'text-[#f5b301]', size = 18 } = Astro.props;
+---
+<span class={`inline-flex ${cls}`} aria-label="5 out of 5 stars" role="img">
+  {[0,1,2,3,4].map(() => <Icon name="star" size={size} />)}
+</span>

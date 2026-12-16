@@ -1,0 +1,10 @@
+---
+// One low wave between sections. `from` = colour above, `to` = colour below.
+interface Props { from: string; to: string; flip?: boolean }
+const { from, to, flip = false } = Astro.props;
+---
+<div aria-hidden="true" style={`background:${from};line-height:0`}>
+  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" class="block w-full h-8 md:h-14" style={flip ? 'transform:scaleX(-1)' : ''}>
+    <path d="M0 40 C 360 4, 720 4, 1080 30 S 1440 56, 1440 56 V64 H0z" fill={to}/>
+  </svg>
+</div>

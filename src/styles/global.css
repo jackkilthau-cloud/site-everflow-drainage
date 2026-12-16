@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+@theme {
+  --color-navy: #26337a;
+  --color-navy-700: #1e2963;
+  --color-ink: #141b3d;
+  --color-light: #f3f5f9;
+  --color-rain: #dce4f3;
+  --color-muted: #4a5372;
+  --color-accent: #d8232a;
+  --color-accent-700: #b51c22;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+  --radius-frame: 16px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4, .display { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 md:px-8; }
+  .section { @apply py-16 md:py-28; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans font-semibold uppercase text-navy;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+  }
+  .eyebrow::before, .eyebrow.both::after {
+    content: ""; width: 22px; height: 2px; background: currentColor; opacity: .55;
+  }
+  .on-dark .eyebrow { @apply text-rain; }
+
+  .h-display {
+    @apply font-display font-bold text-navy;
+    font-size: clamp(3rem, 2rem + 3.6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .h2 {
+    @apply font-display font-bold text-navy;
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 2.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+  }
+  .h3 { @apply font-display font-semibold text-navy text-2xl leading-tight; }
+  .on-dark .h2, .on-dark .h-display, .on-dark .h3 { @apply text-white; }
+  .lede { @apply text-muted text-[17px] leading-relaxed max-w-[38rem]; }
+  .on-dark .lede { @apply text-rain; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 whitespace-nowrap;
+    min-height: 48px; padding: 0 1.5rem; font-size: 16px;
+  }
+  .btn-primary { @apply bg-accent text-white hover:bg-accent-700; }
+  .btn-outline { @apply border-2 border-navy text-navy hover:bg-navy hover:text-white; }
+  .on-dark .btn-outline { @apply border-white text-white hover:bg-white hover:text-navy; }
+  .btn-sm { min-height: 42px; padding: 0 1.15rem; font-size: 15px; }
+
+  /* Accent word: pipe underline with the logo's valve hanging off its end */
+  .pipe { position: relative; white-space: nowrap; display: inline-block; }
+  .pipe::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .1em;
+    background: var(--color-navy); border-radius: 2px;
+  }
+  .pipe::before {
+    content: ""; position: absolute; right: .06em; bottom: -.27em; width: .26em; height: .24em;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Crect x='8.5' y='0' width='3' height='12' fill='%2326337a'/%3E%3Crect x='2' y='11' width='16' height='5' rx='2.5' fill='%2326337a'/%3E%3C/svg%3E");
+  }
+  .on-dark .pipe::after { background: #fff; }
+  .on-dark .pipe::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Crect x='8.5' y='0' width='3' height='12' fill='%23ffffff'/%3E%3Crect x='2' y='11' width='16' height='5' rx='2.5' fill='%23ffffff'/%3E%3C/svg%3E");
+  }
+
+  /* Photo frame: one shape site-wide */
+  .frame { @apply relative overflow-hidden bg-rain; border-radius: var(--radius-frame); border: 6px solid var(--color-navy); }
+  .frame img { @apply block h-full w-full object-cover; }
+  .frame-chip {
+    @apply absolute left-3 bottom-3 rounded-full bg-white text-navy font-semibold shadow-sm;
+    font-size: 13px; padding: 6px 12px; line-height: 1.2;
+  }
+
+  .card { @apply rounded-2xl bg-white; box-shadow: 0 1px 2px rgba(20,27,61,.06), 0 8px 24px rgba(20,27,61,.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }

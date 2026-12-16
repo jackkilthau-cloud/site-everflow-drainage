@@ -1,0 +1,30 @@
+---
+import b from '../data/business.json';
+import Icon from './Icon.astro';
+import Valve from './Valve.astro';
+interface Props { items: { q: string; a: string }[]; eyebrow?: string; title?: string }
+const { items, eyebrow = 'FAQ', title = 'Straight answers' } = Astro.props;
+---
+<div class="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="h2 mt-4">{title}</h2>
+    <div class="card relative mt-8 p-7">
+      <Valve class="absolute -top-3 right-8 text-navy" size={30} />
+      <p class="h3">Still have a question?</p>
+      <p class="mt-2 text-muted">Call and ask. If it's a quick fix, we'll tell you how.</p>
+      <a href={`tel:${b.phoneE164}`} class="btn btn-primary mt-5"><Icon name="phone" size={18} /> {b.phone}</a>
+    </div>
+  </div>
+  <div class="divide-y divide-ink/10 border-y border-ink/10">
+    {items.map((f) => (
+      <details class="group py-1">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-semibold text-navy text-[17px] [&::-webkit-details-marker]:hidden">
+          {f.q}
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rain text-navy transition group-open:rotate-180"><Icon name="chev" size={18} /></span>
+        </summary>
+        <p class="pb-6 pr-12 text-muted">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</div>

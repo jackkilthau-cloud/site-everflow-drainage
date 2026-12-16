@@ -1,0 +1,10 @@
+---
+import b from '../data/business.json';
+import Stars from './Stars.astro';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<a href="/reviews" class={`inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[15px] font-medium no-underline ${dark ? 'bg-white/10 text-white' : 'bg-white text-ink shadow-sm'}`}>
+  <Stars size={16} />
+  <span>{b.rating.value.toFixed(1)} from {b.rating.count} Google reviews</span>
+</a>

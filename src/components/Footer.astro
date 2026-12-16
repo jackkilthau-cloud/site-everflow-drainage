@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import b from '../data/business.json';
+import logoWhite from '../assets/logo-white.png';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="on-dark bg-ink text-rain">
+  <div class="container-x py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <Image src={logoWhite} alt={b.name} width={190} height={41} class="h-9 w-auto" />
+        <p class="mt-5 text-[15px] leading-relaxed text-rain/90">Drainage, sewer and plumbing for Langley and the Fraser Valley. Honest quotes, 24/7.</p>
+        <a href={`tel:${b.phoneE164}`} class="mt-6 inline-flex items-center gap-2 font-display text-3xl font-bold text-white">
+          <Icon name="phone" size={24} /> {b.phone}
+        </a>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Services</p>
+        <ul class="space-y-2 text-[15px]">
+          {b.services.map((s) => <li><a href={`/services/${s.slug}`} class="hover:text-white">{s.nav}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Areas</p>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] lg:grid-cols-1">
+          {b.areas.map((a) => <li><a href={`/service-area/${a.slug}`} class="hover:text-white">{a.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Visit or call</p>
+        <address class="not-italic text-[15px] leading-relaxed">
+          {b.name}<br />
+          {b.address.street}<br />
+          {b.address.city}, {b.address.region} {b.address.postal}<br />
+          <a href={`tel:${b.phoneE164}`} class="hover:text-white">{b.phone}</a>
+        </address>
+        <p class="mt-4 flex items-center gap-2 text-[15px]"><Icon name="clock" size={18} /> {b.hoursText}</p>
+        <ul class="mt-6 space-y-2 text-[15px]">
+          <li><a href="/about" class="hover:text-white">About</a></li>
+          <li><a href="/reviews" class="hover:text-white">Reviews</a></li>
+          <li><a href="/faq" class="hover:text-white">FAQ</a></li>
+          <li><a href="/contact" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-rain/70 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {b.name}. Licensed and insured.</p>
+      <p class="flex gap-5"><a href="/privacy-policy" class="hover:text-white">Privacy</a><a href="/terms-of-service" class="hover:text-white">Terms</a></p>
+    </div>
+  </div>
+</footer>

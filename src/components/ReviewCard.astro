@@ -1,0 +1,13 @@
+---
+import Stars from './Stars.astro';
+interface Props { author: string; text: string; clamp?: boolean }
+const { author, text, clamp = true } = Astro.props;
+---
+<figure class="card flex h-full flex-col p-7">
+  <Stars />
+  <blockquote class={`mt-4 flex-1 text-[16px] leading-relaxed text-ink ${clamp ? 'line-clamp-6' : ''}`}>“{text}”</blockquote>
+  <figcaption class="mt-5 flex items-center justify-between text-[14px]">
+    <span class="font-semibold text-navy">{author}</span>
+    <span class="text-muted">Google review</span>
+  </figcaption>
+</figure>

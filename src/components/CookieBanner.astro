@@ -1,0 +1,35 @@
+---
+import b from '../data/business.json';
+const { ghlChatWidgetId, gtmId } = b.integrations;
+---
+<div class="fixed inset-x-3 bottom-[88px] z-30 hidden rounded-2xl bg-ink p-5 text-[14px] text-rain shadow-lg md:inset-x-auto md:bottom-6 md:left-6 md:max-w-[380px]" role="region" aria-label="Cookie choice" data-cookie>
+  <p>We use cookies to understand how the site is used. You can say no.</p>
+  <div class="mt-4 flex gap-2">
+    <button type="button" class="btn btn-sm bg-white text-navy" data-cookie-accept>Accept</button>
+    <button type="button" class="btn btn-sm border-2 border-white/40 text-white" data-cookie-decline>Decline</button>
+  </div>
+</div>
+<script define:vars={{ gtmId, ghlChatWidgetId }}>
+  const KEY = 'ef_cookies';
+  const el = document.querySelector('[data-cookie]');
+  function loadTracking() {
+    if (!gtmId) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId; document.head.appendChild(s);
+  }
+  const choice = localStorage.getItem(KEY);
+  if (choice === 'yes') loadTracking();
+  else if (!choice) setTimeout(() => el.classList.remove('hidden'), 2500);
+  el.querySelector('[data-cookie-accept]').addEventListener('click', () => { localStorage.setItem(KEY, 'yes'); el.classList.add('hidden'); loadTracking(); });
+  el.querySelector('[data-cookie-decline]').addEventListener('click', () => { localStorage.setItem(KEY, 'no'); el.classList.add('hidden'); });
+  // GHL chat widget: functional, loaded after idle.
+  if (ghlChatWidgetId) {
+    (window.requestIdleCallback || setTimeout)(() => {
+      const s = document.createElement('script');
+      s.src = 'https://widgets.leadconnectorhq.com/loader.js';
+      s.dataset.resourcesUrl = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
+      s.dataset.widgetId = ghlChatWidgetId; document.body.appendChild(s);
+    }, 4000);
+  }
+</script>

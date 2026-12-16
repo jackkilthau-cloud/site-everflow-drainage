@@ -1,0 +1,149 @@
+{
+  "name": "EverFlow Drainage and Plumbing",
+  "shortName": "EverFlow",
+  "slug": "everflow-drainage",
+  "domain": "https://site-everflow-drainage.pages.dev",
+  "trade": "drainage and plumbing",
+  "schemaType": "Plumber",
+  "tradeSynonyms": ["perimeter drain contractor", "drain tile repair", "sewer line repair", "drain cleaning", "plumber"],
+  "tagline": "Be Rain Ready!",
+  "phone": "(604) 418-8382",
+  "phoneE164": "+16044188382",
+  "address": { "street": "19673 71a Ave", "city": "Langley", "region": "BC", "postal": "V2Y 3A4", "country": "CA" },
+  "geo": { "lat": 49.13256, "lng": -122.67731 },
+  "googleMapsUrl": "https://www.google.com/maps/place/EverFlow+Drainage+and+Plumbing/data=!4m2!3m1!1s0x0:0x2c1742ebf61fa43f",
+  "hours": [{ "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], "opens": "00:00", "closes": "23:59" }],
+  "hoursText": "Open 24 hours, 7 days a week",
+  "rating": { "value": 5.0, "count": 73, "source": "Google", "checked": "2026-12-16" },
+  "owners": [{ "name": "Cheya Soltanian", "role": "Owner", "bio": "", "photo": "" }],
+  "team": [{ "name": "Arsh", "role": "Technician" }],
+  "languages": ["English", "Farsi", "Kurdish"],
+  "licensedInsured": true,
+  "story": "Cheya Soltanian started EverFlow because most homeowners never think about their drainage until water is on the basement floor. He answers the phone himself, tells you straight what the problem is, and quotes a price he sticks to. We treat every property as if it were our own.",
+  "stats": [
+    { "value": "5.0", "label": "Google rating" },
+    { "value": "73", "label": "Five-star reviews" },
+    { "value": "24/7", "label": "Emergency service" },
+    { "value": "Free", "label": "Estimates" }
+  ],
+  "differentiators": [
+    { "title": "The quote is the price", "text": "Reviewers say it again and again: the bill matched the quote." },
+    { "title": "We find the real cause", "text": "Camera inspection and line locating, so we fix the problem rather than guess." },
+    { "title": "No upselling", "text": "If your sump pump can be saved, we save it. If a flush will do, we flush." },
+    { "title": "Here when it's pouring", "text": "Nights, Sundays and storm days. Water doesn't wait, so neither do we." },
+    { "title": "Yards left tidy", "text": "We dig, fix, backfill and clean up so it looks like we were never there." },
+    { "title": "Licensed and insured", "text": "Residential and commercial work across Langley and the Fraser Valley." }
+  ],
+  "guarantee": "The price we quote is the price you pay.",
+  "offer": null,
+  "services": [
+    {
+      "slug": "perimeter-drains",
+      "name": "Perimeter Drain Services",
+      "nav": "Perimeter drains",
+      "short": "Inspection, flushing, repair and full replacement of foundation drain tile.",
+      "photo": "perimeter-drain-sideyard",
+      "includes": ["Camera inspection of the drain tile", "Flushing and root cutting", "Spot repairs to broken or separated pipe", "Full perimeter drain replacement", "New cleanouts for easy maintenance"]
+    },
+    {
+      "slug": "sewer-line-repair",
+      "name": "Sewer Line Repair and Replacement",
+      "nav": "Sewer lines",
+      "short": "Backups, root intrusion and broken sewer lines, cleared or replaced to the city connection.",
+      "photo": "sewer-line-trench",
+      "includes": ["Emergency sewer backup clearing", "Root removal", "Sewer line repair", "Full replacement to the city line", "Excavation and cleanup"]
+    },
+    {
+      "slug": "camera-inspection",
+      "name": "Camera Inspection and Line Locating",
+      "nav": "Camera inspections",
+      "short": "We put a camera down the line and show you exactly what's wrong and where.",
+      "photo": "camera-inspection-pit",
+      "includes": ["CCTV sewer and drain inspection", "Line and blockage locating", "Pre-purchase drain checks", "Clear findings the same day"]
+    },
+    {
+      "slug": "drain-cleaning",
+      "name": "Drain Cleaning and Hydro Jetting",
+      "nav": "Drain cleaning",
+      "short": "Clogged sinks, tubs, toilets and main lines cleared fast.",
+      "photo": "root-clogged-pipe",
+      "includes": ["Kitchen and bathroom drains", "Toilet and tub clogs", "Main line snaking", "Hydro jetting", "Advice to stop it coming back"]
+    },
+    {
+      "slug": "water-line-replacement",
+      "name": "Water Line Replacement and Leak Repair",
+      "nav": "Water lines",
+      "short": "Main water line leaks found and fixed, including trenchless replacement.",
+      "photo": "water-line-fitting",
+      "includes": ["Main water line leak repair", "Water line replacement to the city connection", "Trenchless replacement where it fits", "Burst pipe repair"]
+    },
+    {
+      "slug": "sump-pumps-flooded-basements",
+      "name": "Sump Pumps and Flooded Basements",
+      "nav": "Sump pumps and flooding",
+      "short": "24/7 help when water is coming in, plus sump pump repair and installation.",
+      "photo": "sump-basin",
+      "includes": ["24/7 flooded basement response", "Sump pump diagnosis and repair", "New sump pits and pumps", "Finding where the water is getting in"]
+    },
+    {
+      "slug": "plumbing-repairs",
+      "name": "Plumbing Repairs and Fixtures",
+      "nav": "Plumbing repairs",
+      "short": "Taps, toilets, tubs and leaks, done properly by the same honest crew.",
+      "photo": "kitchen-sink",
+      "includes": ["Tap and cartridge replacement", "Toilet repair and installation", "Tub and shower plumbing", "Leaking pipes"]
+    },
+    {
+      "slug": "septic-services",
+      "name": "Septic Services",
+      "nav": "Septic",
+      "short": "Septic line and tank work for rural Langley and Fraser Valley properties.",
+      "photo": "cleanout-pit",
+      "includes": ["Septic line repairs", "Tank access and lines", "Camera inspection of septic lines"]
+    }
+  ],
+  "areas": [
+    { "slug": "willoughby", "name": "Willoughby", "featured": true },
+    { "slug": "walnut-grove", "name": "Walnut Grove", "featured": true },
+    { "slug": "fort-langley", "name": "Fort Langley", "featured": true },
+    { "slug": "murrayville", "name": "Murrayville", "featured": true },
+    { "slug": "brookswood", "name": "Brookswood", "featured": true },
+    { "slug": "aldergrove", "name": "Aldergrove", "featured": true },
+    { "slug": "langley-city", "name": "Langley City", "featured": true },
+    { "slug": "cloverdale", "name": "Cloverdale", "featured": true },
+    { "slug": "south-surrey", "name": "South Surrey", "featured": true },
+    { "slug": "abbotsford", "name": "Abbotsford", "featured": true }
+  ],
+  "reviews": [
+    { "author": "Mike B.", "rating": 5, "text": "We had a blockage in our perimeter drain going out to the city line that caused significant flooding in the basement. Cheya was extremely responsive and was able to show up on site the same afternoon we called. He was able to scope the lines (with far better pricing than other companies) and come up with a plan on how to attack the project. In the end, we had a section of drain tile around the property replaced along with a new sump. Highly recommend calling EverFlow if you need exterior drainage work.", "service": ["perimeter-drains", "camera-inspection", "sump-pumps-flooded-basements"] },
+    { "author": "Ritz P.", "rating": 5, "text": "Chia did a fantastic job. We had called another plumber and they wanted us to replace our sump pump which was relatively new. Chia came and did a thorough diagnostic and was able to save our sump pump which in turn saved us thousands. I would highly recommend him as he is professional and honest.", "service": ["sump-pumps-flooded-basements"] },
+    { "author": "Wilder C.", "rating": 5, "text": "Cheya was fantastic!!! Everflow Drainiage responded to our emergency call on the worst day of the year for weather...and the day before christmas eve! Cheya diagnosed the issue, recommended the approach, resolved it and was courteous, efficient and effective! When no other plumbers would return our call...Cheya and EverFlow were there. Thanks a million!!!", "service": ["sewer-line-repair"] },
+    { "author": "Randy P.", "rating": 5, "text": "Tremendous experience with Cheya and his crew. Had a drain tile inspection done where they needed to dig three areas to access the tile. Thankfully the drain tile just needed a flush. Replaced the water line from the city connection to my home. Heavy labour to do it but they got it done. After the tile and water was done they made sure the area was clean as if no work was done(looked better than before). Extremely happy with the work the price and the communication. Highly recommend Everflow.", "service": ["perimeter-drains", "water-line-replacement"] },
+    { "author": "Lisa M.", "rating": 5, "text": "We couldn't get a locknut off our toilet and called this company at end of work day. We tried many tools and no luck. Cheya went above and beyond and walked us through how to remove the flow valve to get the locknut off over the phone and no charge. This is an upstanding person/company to do that. If you are looking for a reliable and honest plumber, give them a call.", "service": ["plumbing-repairs"] },
+    { "author": "Sam A.", "rating": 5, "text": "Chea is professional and fair. Helped replace my main waterline for substantially less than I was quoted by larger outfits.", "service": ["water-line-replacement"] },
+    { "author": "Scott H.", "rating": 5, "text": "While I was away working, our kitchen sink became completely plugged, leaving my wife in a tough situation that needed to be fixed quickly. I called Everflow Drainage, and they truly saved the day. A technician arrived promptly, quickly diagnosed the problem, and had everything working again in no time. They were professional, knowledgeable, and provided excellent customer service from start to finish.", "service": ["drain-cleaning"] },
+    { "author": "Mitch S.", "rating": 5, "text": "Just had our entire perimeter drain replaced. Needless to say we were not looking forward to this as it was not going to be a small job. Cheya made it look easy and the work was done in a timely manner. Knows his stuff.", "service": ["perimeter-drains"] },
+    { "author": "Iman A.", "rating": 5, "text": "Hired to fix a clogged tub and they sent a young fellow named Arsh. This gentleman was respectful clean and kind. Fixed my clogged tub and just had the best attitude. Highly recommend", "service": ["drain-cleaning"] },
+    { "author": "Eric S.", "rating": 5, "text": "Really appreciate Cheya coming out late hours to clear a blockage in our busted sewer lines. Two companies had already tried but cheya got the line cleared.", "service": ["sewer-line-repair"] },
+    { "author": "Melissa S.", "rating": 5, "text": "I will absolutely recommend this company. Cheya was prompt and professional. He made time for our basement flooding emergency in his day, which saved our day.", "service": ["sump-pumps-flooded-basements"] },
+    { "author": "Monette", "rating": 5, "text": "He was able to accommodate my request for a perimeter drainage inspection on the same day and also provided the inspection results that same day, which was incredibly helpful.", "service": ["perimeter-drains", "camera-inspection"] }
+  ],
+  "faqs": [
+    { "q": "Are your estimates free?", "a": "Yes. Estimates are free. Call or send the quick form and we'll get back to you with next steps.", "category": "pricing" },
+    { "q": "Do you really answer 24/7?", "a": "Yes. Flooding and sewer backups don't keep office hours, so neither do we. Call (604) 418-8382 any time.", "category": "service" },
+    { "q": "Can you help over the phone first?", "a": "Often, yes. If it's something simple, Cheya will talk you through it before anyone drives out. If it needs a visit, he'll tell you that straight.", "category": "service" },
+    { "q": "How do I know if my perimeter drain is failing?", "a": "Water where the basement wall meets the floor is the classic sign. Damp crawlspaces, efflorescence on the foundation and a sump that runs nonstop after rain are others. A camera inspection confirms it before anyone digs.", "category": "services" },
+    { "q": "Do you replace things that can be repaired?", "a": "No. If a flush, a spot repair or a part will fix it, that's what we recommend. Several of our reviews are from people another company told to replace something we were able to save.", "category": "pricing" },
+    { "q": "Are you licensed and insured?", "a": "Yes. EverFlow is licensed and insured for residential and commercial work.", "category": "team" },
+    { "q": "Do you work on septic systems?", "a": "Yes. We work on septic lines and tanks for rural properties around Langley and the Fraser Valley.", "category": "services" },
+    { "q": "Where do you work?", "a": "All of Langley, including Willoughby, Walnut Grove, Fort Langley, Murrayville, Brookswood and Aldergrove, plus Cloverdale, South Surrey and Abbotsford.", "category": "areas" }
+  ],
+  "social": {},
+  "integrations": { "ghlChatWidgetId": "", "gtmId": "" },
+  "quiz": {
+    "steps": [
+      { "id": "problem", "q": "What's going on?", "options": ["Water in my basement or crawlspace", "Slow or backed-up drain", "Sewer backup", "Leak or water line problem", "Drain tile inspection", "Something else"] },
+      { "id": "urgency", "q": "How soon do you need us?", "options": ["Water is coming in now", "This week", "Just planning ahead"] }
+    ]
+  }
+}

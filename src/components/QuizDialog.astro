@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import b from '../data/business.json';
+import Icon from './Icon.astro';
+import Valve from './Valve.astro';
+import Stars from './Stars.astro';
+import sidePhoto from '../assets/photos/technician-with-van.jpg';
+const [problem, urgency] = b.quiz.steps;
+const quote = b.reviews.find((r) => r.author === 'Wilder C.')!;
+---
+<dialog id="quiz" class="quiz m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 md:m-auto md:h-auto md:max-h-[92vh] md:max-w-[960px]" aria-labelledby="quiz-title">
+  <div class="flex h-full flex-col overflow-hidden bg-white md:grid md:h-auto md:grid-cols-[0.85fr_1.15fr] md:rounded-[20px]">
+    <aside class="relative hidden md:block">
+      <Image src={sidePhoto} alt="EverFlow technician beside the EverFlow van" width={700} class="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+      <figure class="absolute inset-x-5 bottom-5 rounded-2xl bg-white/95 p-5 text-[14px] leading-relaxed">
+        <Stars size={14} />
+        <blockquote class="mt-2 line-clamp-4 text-ink">“When no other plumbers would return our call...Cheya and EverFlow were there.”</blockquote>
+        <figcaption class="mt-2 font-semibold text-navy">{quote.author}, Google review</figcaption>
+      </figure>
+    </aside>
+
+    <div class="relative flex flex-1 flex-col overflow-y-auto p-6 pb-8 md:p-10">
+      <button type="button" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-light" data-quiz-close aria-label="Close">
+        <Icon name="close" size={22} />
+      </button>
+
+      <p class="eyebrow">Free estimate</p>
+      <h2 id="quiz-title" tabindex="-1" autofocus class="outline-none h2 mt-3 pr-10 !text-[clamp(1.75rem,1.4rem+1.2vw,2.25rem)]">Tell us what's going on.</h2>
+
+      <div class="relative mt-6 mb-7 h-3 rounded-full bg-rain" aria-hidden="true">
+        <div class="h-3 rounded-full bg-accent transition-all duration-300" data-quiz-bar style="width:25%"></div>
+        <Valve class="absolute -top-[7px] text-navy transition-all duration-300" size={26} data-quiz-rider style="left:calc(25% - 13px)" />
+      </div>
+
+      <form class="flex flex-1 flex-col" novalidate data-quiz-form>
+        <input type="text" name="company" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset class="step" data-step="0">
+          <legend class="mb-4 text-[17px] font-semibold text-ink">{problem.q}</legend>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            {problem.options.map((o) => (
+              <label class="opt"><input type="radio" name="problem" value={o} class="sr-only" /><span>{o}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="step hidden" data-step="1">
+          <legend class="mb-4 text-[17px] font-semibold text-ink">{urgency.q}</legend>
+          <div class="grid gap-2.5">
+            {urgency.options.map((o) => (
+              <label class="opt"><input type="radio" name="urgency" value={o} class="sr-only" /><span>{o}</span></label>
+            ))}
+          </div>
+          <p class="mt-4 hidden rounded-xl bg-rain p-4 text-[15px] text-ink" data-urgent>
+            Water coming in now? Call us right away: <a href={`tel:${b.phoneE164}`} class="font-semibold text-navy underline">{b.phone}</a>. We answer 24/7.
+          </p>
+        </fieldset>
+
+        <fieldset class="step hidden" data-step="2">
+          <legend class="mb-4 text-[17px] font-semibold text-ink">What's your postal code?</legend>
+          <input name="postal" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="V2Y 3A4" class="field uppercase" aria-label="Postal code" />
+          <p class="mt-3 hidden text-[15px] text-muted" data-outside>That looks outside our usual area. Leave your details anyway and we'll tell you honestly if we can help.</p>
+          <button type="button" class="btn btn-primary mt-5 w-full sm:w-auto" data-next>Continue <Icon name="arrow" size={18} /></button>
+        </fieldset>
+
+        <fieldset class="step hidden" data-step="3">
+          <legend class="mb-4 text-[17px] font-semibold text-ink">Where should we reach you?</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input name="firstName" autocomplete="given-name" placeholder="First name" class="field" aria-label="First name" required />
+            <input name="phone" type="tel" autocomplete="tel" placeholder="Mobile number" class="field" aria-label="Mobile number" required />
+            <input name="email" type="email" autocomplete="email" placeholder="Email (optional)" class="field sm:col-span-2" aria-label="Email (optional)" />
+            <textarea name="note" rows="2" placeholder="Anything else? (optional)" class="field sm:col-span-2" aria-label="Anything else"></textarea>
+          </div>
+          <label class="mt-4 flex items-start gap-3 text-[13px] leading-snug text-muted">
+            <input type="checkbox" name="smsConsent" class="mt-0.5 h-5 w-5 shrink-0 accent-[#26337a]" />
+            <span>It's OK to call or text me about my request. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy" class="underline">privacy policy</a> and <a href="/terms-of-service" class="underline">terms</a>.</span>
+          </label>
+          <p class="mt-3 hidden text-[14px] font-medium text-accent-700" data-error role="alert"></p>
+          <button type="submit" class="btn btn-primary mt-5 w-full sm:w-auto" data-submit>Send my request <Icon name="arrow" size={18} /></button>
+        </fieldset>
+
+        <div class="step hidden" data-step="4" role="status">
+          <p class="h3">Thanks, <span data-name>there</span>. We've got it.</p>
+          <p class="mt-3 text-muted">Cheya or one of the crew will call or text you shortly. If water is coming in right now, don't wait for us. Call:</p>
+          <a href={`tel:${b.phoneE164}`} class="btn btn-primary mt-5"><Icon name="phone" size={18} /> {b.phone}</a>
+        </div>
+
+        <div class="mt-auto flex items-center justify-between pt-6">
+          <button type="button" class="hidden items-center gap-2 text-[15px] font-semibold text-navy" data-back><Icon name="back" size={18} /> Back</button>
+          <span></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .quiz::backdrop { background: rgba(20, 27, 61, 0.6); }
+  .opt { display: flex; align-items: center; min-height: 56px; padding: 0 1.1rem; border-radius: 14px; border: 2px solid #dce4f3; font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: #26337a; }
+  .opt:has(input:checked) { border-color: #26337a; background: #dce4f3; }
+  .opt:has(input:focus-visible) { outline: 3px solid #d8232a; outline-offset: 2px; }
+  .field { width: 100%; min-height: 52px; border-radius: 12px; border: 2px solid #dce4f3; padding: .75rem 1rem; font-size: 16px; background: #fff; }
+  .field:focus { outline: none; border-color: #26337a; }
+  textarea.field { min-height: 72px; resize: vertical; }
+</style>
+
+<script>
+  const KEY = 'ef_quiz';
+  const FSAS = ['V1M','V2Y','V2Z','V3A','V4W','V3S','V4N','V3Z','V4A','V4P','V2S','V2T','V3G','V4X','V3W','V3R'];
+  const dlg = document.getElementById('quiz') as HTMLDialogElement;
+  const form = dlg.querySelector('[data-quiz-form]') as HTMLFormElement;
+  const steps = [...dlg.querySelectorAll<HTMLElement>('.step')];
+  const bar = dlg.querySelector<HTMLElement>('[data-quiz-bar]')!;
+  const rider = dlg.querySelector<SVGElement>('[data-quiz-rider]')!;
+  const back = dlg.querySelector<HTMLButtonElement>('[data-back]')!;
+  let cur = 0;
+  const state = () => JSON.parse(localStorage.getItem(KEY) || '{}');
+  const save = (s: object) => localStorage.setItem(KEY, JSON.stringify({ ...state(), ...s }));
+
+  function show(i: number) {
+    cur = i;
+    steps.forEach((s, j) => s.classList.toggle('hidden', j !== i));
+    const pct = Math.min(100, ((i + 1) / 4) * 100);
+    bar.style.width = pct + '%';
+    rider.style.left = `calc(${pct}% - 13px)`;
+    back.classList.toggle('hidden', i === 0 || i === 4);
+    back.classList.toggle('inline-flex', !(i === 0 || i === 4));
+    const focusable = steps[i].querySelector<HTMLElement>('input:not(.sr-only), textarea');
+    focusable?.focus({ preventScroll: true });
+  }
+
+  function open(problem?: string) {
+    if (state().submitted) { show(4); } else if (problem) {
+      const r = form.querySelector<HTMLInputElement>(`input[name=problem][value="${CSS.escape(problem)}"]`);
+      if (r) { r.checked = true; show(1); } else show(cur);
+    } else show(cur);
+    if (!dlg.open) dlg.showModal();
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-quiz]');
+    if (t) { e.preventDefault(); open(t.dataset.quiz || undefined); }
+  });
+  dlg.querySelector('[data-quiz-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (!state().submitted) save({ closedAt: Date.now() }); });
+
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'problem') setTimeout(() => show(1), 160);
+    if (t.name === 'urgency') {
+      const urgent = t.value.startsWith('Water is coming');
+      dlg.querySelector('[data-urgent]')!.classList.toggle('hidden', !urgent);
+      setTimeout(() => show(2), urgent ? 1400 : 160);
+    }
+  });
+  back.addEventListener('click', () => show(Math.max(0, cur - 1)));
+  dlg.querySelector('[data-next]')!.addEventListener('click', () => {
+    const v = (form.postal.value || '').toUpperCase().replace(/\s/g, '');
+    const outside = v.length >= 3 && !FSAS.includes(v.slice(0, 3));
+    dlg.querySelector('[data-outside]')!.classList.toggle('hidden', !outside);
+    if (outside && !dlg.dataset.warned) { dlg.dataset.warned = '1'; return; }
+    show(3);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = dlg.querySelector<HTMLElement>('[data-error]')!;
+    const fd = new FormData(form);
+    const firstName = String(fd.get('firstName') || '').trim();
+    const phone = String(fd.get('phone') || '').replace(/[^\d+]/g, '');
+    if (!firstName || phone.replace(/\D/g, '').length < 10) {
+      err.textContent = 'Please add your first name and a 10-digit phone number.';
+      err.classList.remove('hidden'); return;
+    }
+    err.classList.add('hidden');
+    const btn = dlg.querySelector<HTMLButtonElement>('[data-submit]')!;
+    btn.disabled = true;
+    const params = new URLSearchParams(location.search);
+    const payload = {
+      firstName, phone, email: fd.get('email') || '', postal: fd.get('postal') || '', note: fd.get('note') || '',
+      problem: fd.get('problem') || '', urgency: fd.get('urgency') || '',
+      smsConsent: fd.get('smsConsent') === 'on', consentAt: fd.get('smsConsent') === 'on' ? new Date().toISOString() : null,
+      page: location.href, source: document.body.dataset.leadSource || 'popup', company: fd.get('company') || '',
+      utm: Object.fromEntries([...params].filter(([k]) => k.startsWith('utm_'))),
+    };
+    try {
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error();
+      save({ submitted: true });
+      dlg.querySelector('[data-name]')!.textContent = firstName;
+      show(4);
+    } catch {
+      err.textContent = "That didn't go through. Please call us instead, we're answering 24/7.";
+      err.classList.remove('hidden');
+    } finally { btn.disabled = false; }
+  });
+
+  // Auto-open once after 8 seconds (again after 7 days if closed without submitting).
+  const path = location.pathname;
+  const blocked = /^\/(quote|contact|privacy-policy|terms-of-service)/.test(path);
+  const s = state();
+  const recentlyClosed = s.closedAt && Date.now() - s.closedAt < 7 * 864e5;
+  if (!blocked && !s.submitted && !recentlyClosed) {
+    setTimeout(() => { if (!dlg.open && !document.querySelector('dialog[open]')) open(); }, 8000);
+  }
+</script>

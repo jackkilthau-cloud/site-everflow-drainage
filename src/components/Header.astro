@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import b from '../data/business.json';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+const services = b.services;
+const areas = b.areas.filter((a) => a.featured);
+---
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-ink/5">
+  <div class="container-x flex h-[72px] items-center justify-between gap-4">
+    <a href="/" class="shrink-0" aria-label={`${b.name} home`}>
+      <Image src={logo} alt={b.name} width={168} height={36} class="h-8 w-auto md:h-9" loading="eager" />
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-[15px] font-medium" aria-label="Main">
+      <div class="group relative">
+        <a href="/services" class="flex items-center gap-1 rounded-full px-3 py-2 hover:text-navy">Services <Icon name="chev" size={16} /></a>
+        <div class="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <div class="card grid w-[560px] grid-cols-2 gap-1 p-3">
+            {services.map((s) => (
+              <a href={`/services/${s.slug}`} class="rounded-xl px-3 py-2.5 hover:bg-light">
+                <span class="block font-semibold text-navy">{s.nav}</span>
+              </a>
+            ))}
+            <a href="/services" class="col-span-2 mt-1 flex items-center gap-2 rounded-xl px-3 py-2.5 text-[14px] font-semibold text-navy hover:bg-light">All services <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+      <div class="group relative">
+        <a href="/service-area" class="flex items-center gap-1 rounded-full px-3 py-2 hover:text-navy">Areas <Icon name="chev" size={16} /></a>
+        <div class="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <div class="card grid w-[420px] grid-cols-2 gap-1 p-3">
+            {areas.map((a) => (
+              <a href={`/service-area/${a.slug}`} class="rounded-xl px-3 py-2 hover:bg-light font-medium text-navy">{a.name}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <a href="/about" class="rounded-full px-3 py-2 hover:text-navy">About</a>
+      <a href="/reviews" class="rounded-full px-3 py-2 hover:text-navy">Reviews</a>
+      <a href="/contact" class="rounded-full px-3 py-2 hover:text-navy">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href={`tel:${b.phoneE164}`} class="hidden md:inline-flex items-center gap-2 font-semibold text-navy">
+        <Icon name="phone" size={18} /> {b.phone}
+      </a>
+      <button type="button" data-quiz class="btn btn-primary btn-sm hidden sm:inline-flex">Free Estimate</button>
+      <button type="button" class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-light" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="lg:hidden hidden border-t border-ink/5 bg-white max-h-[calc(100vh-72px)] overflow-y-auto" data-menu>
+    <nav class="container-x py-5" aria-label="Mobile">
+      <p class="eyebrow mb-2">Services</p>
+      <ul class="mb-5 grid grid-cols-1 sm:grid-cols-2">
+        {services.map((s) => <li><a href={`/services/${s.slug}`} class="block py-2.5 font-medium text-navy">{s.nav}</a></li>)}
+      </ul>
+      <p class="eyebrow mb-2">Areas</p>
+      <ul class="mb-5 grid grid-cols-2">
+        {areas.map((a) => <li><a href={`/service-area/${a.slug}`} class="block py-2 text-navy">{a.name}</a></li>)}
+      </ul>
+      <ul class="mb-6 border-t border-ink/5 pt-3">
+        <li><a href="/about" class="block py-2.5 font-medium text-navy">About</a></li>
+        <li><a href="/reviews" class="block py-2.5 font-medium text-navy">Reviews</a></li>
+        <li><a href="/faq" class="block py-2.5 font-medium text-navy">FAQ</a></li>
+        <li><a href="/contact" class="block py-2.5 font-medium text-navy">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-menu]');
+  btn?.addEventListener('click', () => {
+    const open = panel!.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
